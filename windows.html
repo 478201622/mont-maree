@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>窗内图鉴　/　潮汐圣山 · 浮桥大港</title>
+<style>
+:root{--sea:#101e24;--panel:#192d33;--paper:#ffefd7;--ink:#f5e8da;--dust:#afc1c0;--rule:#365057;--gold:#e7bd83;--small:13px;--serif:Georgia,'Songti SC','Noto Serif SC',SimSun,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--sea);color:var(--ink);font:16px/1.65 system-ui,'Microsoft Yahei',sans-serif}button,a{font:inherit;cursor:pointer;text-decoration:none;color:inherit;transition:color .2s,background .2s,border-color .2s}button{border:0;padding:0;background:none}button:focus-visible,a:focus-visible{outline:2px solid #efbc7f;outline-offset:4px}button:hover,a:hover,a:focus-visible{color:var(--gold)}button[aria-pressed=true]{color:var(--sea);background:var(--gold);border-color:var(--gold)}
+main,header,footer{width:min(1260px,91vw);margin:auto}header,header a,.shelf,.caption,.tools,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{min-height:79px;font-size:var(--small);color:var(--dust)}header a:first-child{letter-spacing:.15em;font:600 12px Georgia,serif;color:var(--gold)}header svg{width:25px;height:32px}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:.05em;color:var(--paper)}h1{font-size:clamp(40px,4.35vw,72px);line-height:1.25;margin:14px 0 20px}h2{font-size:clamp(23px,2.4vw,32px)}p{max-width:30em;color:var(--dust);line-height:1.9;font-size:15px}
+.kicker,small{color:var(--gold);font:13px/1.6 Georgia,'Microsoft YaHei',serif;letter-spacing:.12em}
+.hero{display:grid;grid-template-columns:59% 41%;align-items:stretch;background:var(--panel)}.bodycopy{padding:clamp(23px,3.4vw,56px);align-self:center}.scene{position:relative;display:block;aspect-ratio:1.6;min-height:100%;width:100%;overflow:hidden}.scene .crop{position:absolute;inset:0;height:100%;aspect-ratio:auto}.scene img:not(.sheet){width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}.stamp{position:absolute;bottom:16px;left:18px;font-size:12px;letter-spacing:.1em;background:#0d161bce;color:#f8ecd7;padding:5px 10px}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 21px;margin:26px 0 0;font-size:14px}.switch,.primary{padding:9px 18px;line-height:1.65;background:var(--gold);color:var(--sea);border-radius:2px}.primary:hover,.switch:hover{background:#ffdda9;color:var(--sea)}
+.shelf{align-items:baseline;margin:40px 0 16px}.shelf small{letter-spacing:.04em;color:var(--dust);white-space:nowrap}nav{gap:6px;flex-wrap:wrap;justify-content:flex-start;padding:0 0 23px;font-size:14px}nav button{padding:6px 16px;border:1px solid var(--rule);border-radius:2px}nav button:hover{border-color:var(--gold)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 18px}.cell{text-align:left;position:relative}.crop{position:relative;display:block;width:100%;aspect-ratio:1.5;overflow:hidden;background:var(--panel)}.panel{display:block;position:absolute;inset:0;overflow:hidden;transform:scale(1.045,1.058);transform-origin:center;transition:transform .38s}.sheet{display:block;position:absolute;max-width:none;object-fit:fill;pointer-events:none}.cell:hover .panel{transform:scale(1.087,1.10)}.caption{padding:10px 0;gap:11px;font-size:15px}.caption small{font-size:14px;color:#d3a776;letter-spacing:.03em}.caption i{font-style:normal;font-size:12px;margin-left:auto;color:var(--dust)}.caption span{margin-right:auto}footer{border-top:1px solid var(--rule);margin:37px auto 0;padding:26px 0 51px;font-size:14px;color:var(--gold);flex-wrap:wrap}footer p{max-width:55em;font-size:13px}
+dialog{width:min(90vw,873px,calc((100dvh - 170px)*1.5));max-height:96dvh;min-width:min(94vw,380px);margin:auto;border:1px solid #7f735c;background:#16272d;color:var(--ink);padding:13px;box-shadow:0 32px 96px #0008}dialog::backdrop{background:#060e14da;backdrop-filter:blur(6px)}body:has(dialog[open]){overflow:hidden}.tools{padding:0 5px 12px;font-size:14px}.tools:last-child{padding:15px 6px 1px;flex-wrap:wrap;gap:10px}.tools button{border:1px solid var(--rule);padding:5px 11px;border-radius:2px}.tools button:hover{border-color:var(--gold)}.tools span{display:flex;align-items:center;gap:8px}.tools h2{font-size:22px}.tools .primary{padding:6px 12px;color:#17242a}#counter{font-size:13px}.tools button#shut{border-color:transparent;font-size:20px;width:36px;height:36px;padding:0}
+@media(max-width:1000px){.hero{grid-template-columns:54% 46%}.bodycopy{padding:25px 24px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}h1{margin:9px 0 12px}.actions{margin-top:15px;gap:13px}p{font-size:14px}.scene{aspect-ratio:auto}.hero .switch{padding:8px 12px}}
+@media(max-width:745px){header{min-height:62px}.hero{display:block}.scene{aspect-ratio:1.6;min-height:0}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.caption{font-size:13px;gap:7px;padding:6px 0}.caption i{display:none}nav button{font-size:13px;padding:6px 13px}.bodycopy{padding:20px}h1{font-size:35px}.shelf{margin:27px 0 13px}.tools{padding-inline:0}.tools h2{font-size:18px}.tools:last-child{padding-inline:0}.tools button,.tools .primary{padding:6px 9px}.tools .primary{font-size:13px}}
+@media(max-width:395px){header a{gap:8px}header a:first-child{letter-spacing:.09em}.kicker,small{font-size:12px}.bodycopy{padding:16px}.actions{font-size:13px;gap:8px}.caption{font-size:12px}.shelf h2{font-size:21px}.shelf small{font-size:12px}nav button{padding:5px 11px}.stamp{left:10px;bottom:9px}.tools button{padding:5px 7px}dialog{padding:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="icon" type="image/svg+xml" href="rose.svg"></head>
+<body>
+<header><a href="index.html"><svg viewBox="0 0 28 37" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 34V14a12 12 0 1 1 24 0v20ZM14 2v32M2 14h24M2 24h24M0 36h28M6 5l8 9 8-9"/></svg>MONT-MARÉE</a><a href="island.html#W15">沿守灯街散步　↗</a></header>
+<main>
+<section class="hero">
+<figure class="scene"><img id="render" src="images/cover-13a0171368.webp" alt="旧海图店的玻璃窗、船模与灯火"><span class="crop" id="base" hidden></span><figcaption class="stamp" id="layer">机位 115　·　旧海图店</figcaption></figure>
+<div class="bodycopy"><div class="kicker">浮桥大港　 /　室内图样 01 — 42</div><h1>窗内图鉴</h1>
+<p>旧海图贴着后墙，玻璃前的帆船挡住了半张桌子。切换到室内原画，再从街上换个角度，看船帆、桌灯和窗框怎样错开。</p>
+<div class="actions"><button class="switch" id="swap" aria-controls="base render">看室内原画</button><a href="island.html#G115">去海图店窗前 ↗</a></div></div>
+</section>
+<section aria-labelledby="title"><div class="shelf"><h2 id="title">万家灯火</h2><small id="counter" aria-live="polite">42 幅室内图样</small></div>
+<nav id="filters" aria-label="按图版分类"></nav>
+<div class="grid" id="grid"></div></section>
+</main>
+<footer><p>97 栋房屋共用 8 张 AI 生成的室内图版。每扇窗后用三面贴图形成纵深，部分橱窗还布置了立体陈设。沿街漫步，可以推开面包房、玻璃坊和修理铺的门。</p><a href="index.html#houses">选择进屋路线　↗</a></footer>
+<dialog id="viewer" aria-labelledby="name">
+ <div class="tools"><small id="number"></small><button id="shut" aria-label="关闭大图" autofocus>×</button></div>
+ <div class="crop" id="full"></div>
+ <div class="tools"><h2 id="name"></h2><span><button id="prev" aria-label="上一幅">←</button><button id="next" aria-label="下一幅">→</button><a class="primary" id="visit" href="island.html#G">沿街看窗 ↗</a></span></div>
+</dialog>
+<script>
+'use strict'
+const book={"names":["面包炉","藏书室","蓝床卧室","海景客厅","陶艺铺","香草柜","航海图室","裁缝间","柠檬餐桌","钟表行","画室","藤编卧室","琉璃柜","钢琴房","茶歇处","白瓷厨房","船画客厅","灯塔收藏室","制图师的工作台","守灯人的藏品","船模工坊","天文仪器室","香草与干花","港湾茶舍","石炉面包店","海玻璃工作室","蓝布卧室","船长客厅","海蓝厨房","家庭餐室","修钟间","织毯工坊","蓝陶工作室","老照相馆","音乐客厅","海景画室","古籍书房","唱片沙龙","柠檬温室","花房","贝壳标本室","蜂蜜铺"],"sheets":["windows-1","windows-2","windows-3","windows-4","windows-5","windows-6","windows-7","windows-8"],"sections":["港街","白崖","航海","街巷","日常","手艺","艺文","花园"]}
+const $=id=>document.getElementById(id), num=n=>String(n+1).padStart(2,'0')
+const focusShots={18:115,19:120,22:118,23:119,29:135,32:133,38:134}
+const tiles=book.names.map((name,i)=>{
+ const g=i<18?3:2,n=i<18?i:i-18,k=(i<18?0:2)+Math.floor(n/(g*g)),j=n%(g*g)
+ return {name,i,k,g,y:Math.floor(j/g),x:j%g}
+})
+function picture(host,t,hi=false){
+ const panel=document.createElement('span'),im=new Image()
+ panel.className='panel';im.className='sheet';im.decoding='async';im.alt=t.name
+ if(!hi)im.loading='lazy'
+ im.style.cssText='width:'+t.g*100+'%;height:'+t.g*100+'%;left:'+(-100*t.x)+'%;top:'+(-100*t.y)+'%'
+ im.src='rooms/'+book.sheets[t.k]+(hi?'-lg.webp':'-sm.webp')
+ panel.append(im);host.replaceChildren(panel)
+}
+let painting=false
+$('swap').onclick=()=>{
+ painting=!painting
+ if(painting&&!$('base').childElementCount)picture($('base'),tiles[18],true)
+ $('base').hidden=!painting;$('render').hidden=painting
+ $('layer').textContent=painting?'图样 19　·　制图师的工作台':'机位 115　·　旧海图店'
+ $('swap').textContent=painting?'看玻璃与船模':'看室内原画'
+}
+let picked=tiles,active=0,filter=-1
+const modal=$('viewer')
+function show(i){
+ active=(i+picked.length)%picked.length
+ const t=picked[active],id=focusShots[t.i]
+ picture($('full'),t,true)
+ $('number').textContent=book.sections[t.k]+'　/　'+num(t.i)+'　·　42'
+ $('name').textContent=t.name
+ $('visit').textContent=id?'到这扇窗前 ↗':'沿街看窗 ↗'
+ $('visit').href=id?'island.html#G'+id:'island.html#G'
+ if(!modal.open)modal.showModal()
+}
+$('shut').onclick=()=>modal.close()
+$('prev').onclick=()=>show(active-1)
+$('next').onclick=()=>show(active+1)
+modal.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(active+(e.key==='ArrowLeft'?-1:1))}}
+modal.onclick=e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}}
+function choose(k){
+ filter=k;picked=k<0?tiles:tiles.filter(t=>t.k===k)
+ $('grid').replaceChildren();$('counter').textContent=picked.length+' 幅室内图样'
+ Array.from($('filters').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===k+1))
+ picked.forEach((t,j)=>{
+ const b=document.createElement('button'),frame=document.createElement('span'),cap=document.createElement('span')
+ b.className='cell';b.setAttribute('aria-label','放大图样 '+num(t.i)+' '+t.name);b.onclick=()=>show(j)
+ frame.className='crop';picture(frame,t);cap.className='caption'
+ cap.innerHTML='<small>'+num(t.i)+'</small><span>'+t.name+'</span><i>'+book.sections[t.k]+'</i>'
+ b.append(frame,cap);$('grid').append(b)
+ })
+}
+;['全部',...book.sections].forEach((name,k)=>{
+ const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>choose(k-1);$('filters').append(btn)
+})
+choose(-1)
+</script>
+</body></html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>潮汐圣山 · 浮桥大港　|　全岛模型 </title>
+<style>*{box-sizing:border-box}html,body{margin:0;background:#192e34;color:#213e42;font:14px/1.56 "Microsoft YaHei",system-ui,sans-serif}button,input,textarea{font:inherit}button,a{cursor:pointer;transition:background .15s,color .15s;touch-action:manipulation}button{border:0;border-radius:4px;background:none;color:inherit;padding:7px 12px}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d58039;outline-offset:2px}button:hover{background:#e1e6db}button[aria-pressed=true]{background:#225b5c;color:#fffbed}a{color:#245c60;text-decoration:none}a:hover{text-decoration:underline}h1,h2,p{margin:0}h1,h2,.edition,#heading b,#load b{font-family:'Noto Serif SC','Songti SC',SimSun,serif}#atlas{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,25vw,394px);height:100vh;height:100dvh}#stage{overflow:hidden;isolation:isolate;position:relative;background:#426164;min-height:0;min-width:0}#stage:before,#stage:after{position:absolute;z-index:1;pointer-events:none;content:"";inset:0;background:linear-gradient(180deg,#0b282d70,transparent 18%)}#stage:after{background:linear-gradient(0deg,#0e3035bf,transparent 22%)}canvas,#overlay,#points{position:absolute;inset:0;display:block;width:100%;height:100%}canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}#overlay,#points{pointer-events:none}#overlay{z-index:1}#points{z-index:2}.pin{position:absolute;pointer-events:auto;transform:translate(-50%,-100%);background:#143d42ef;color:#fff8e4;border:1px solid #fff9;padding:5px 10px;white-space:nowrap;line-height:1.3;border-radius:3px;box-shadow:0 3px 9px #1227;font-size:12px}.pin.onLine:after{display:none}.pin:hover{background:#ac5a32}.pin:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+#heading,.lower,#tools{position:absolute;color:#fffbec;z-index:3;display:flex;align-items:center}
+#heading{top:25px;left:27px;gap:13px;pointer-events:none;text-shadow:0 1px 5px #1e424c91}
+#heading b{font-size:clamp(19px,1.58vw,29px);letter-spacing:.08em;line-height:1.3}
+#heading small{display:block;font:10px/1.5 Georgia,serif;letter-spacing:.19em;margin-top:4px}
+.rose{width:44px;height:44px;color:#fff1c6}#tools{right:23px;top:26px;gap:3px;border-radius:6px;padding:3px;background:#12363ccc;backdrop-filter:blur(10px)}
+#tools button{font-size:12px;padding:6px 12px}#tools button:is(:hover,[aria-pressed=true]){background:#f1ddb5;color:#1b3942}
+.lower{bottom:26px;left:30px;right:26px;justify-content:space-between;align-items:end;pointer-events:none;text-shadow:0 1px 6px #133c48bb}
+#current small,.edition,dialog small{letter-spacing:.18em;font-size:11px;font-weight:600}
+#current h1{font-size:clamp(23px,2.25vw,37px);font-weight:600;letter-spacing:.1em;line-height:1.52}
+#meta{font-size:12px;letter-spacing:.04em;opacity:.93}
+#compass{width:54px;height:54px;display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;position:relative}
+#compass span{position:absolute;top:-22px;font-size:11px}
+#compass svg{width:34px;height:34px}
+body:not([data-ready]){overflow:hidden}
+#load{position:fixed;inset:0;z-index:60;display:grid;align-content:center;justify-items:center;gap:10px;background:radial-gradient(ellipse at 50% 44%,#13323e 0%,#0a202b 32%,#071720 73%,#06121b);color:#fff1cb;text-align:center;padding:0 6vw 6vh}
+#load svg{width:clamp(98px,16vmin,146px);color:#e8c78b;filter:drop-shadow(0 2px 14px #e6b97536)}
+#load .beacon{transform-origin:67px 67px;animation:sail 6.4s infinite linear}
+@keyframes sail{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#load .beacon{animation:none}}
+#load b{font:normal clamp(23px,3.8vmin,33px)/1.4 "Noto Serif SC","Songti SC",STSong,SimSun,serif;letter-spacing:.19em;padding-left:.19em}
+#load span{color:#afc6cd;font-size:13px;letter-spacing:.06em;max-width:38em;overflow-wrap:anywhere}
+#load[hidden],[hidden]{display:none!important}
+aside{background:#f8f6ee;overflow:auto;position:relative;z-index:4}
+.inner{min-height:100%;padding:23px clamp(18px,1.9vw,36px) 16px;display:flex;flex-direction:column;gap:0}
+.top,.rowhead,.links,footer,.railBar,#leg,.dialogActions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top{color:#89542f;margin:0 0 15px}.edition{font-size:13px}
+#help,.x{border:1px solid #c7cdc1;padding:2px 7px}
+#help{border-radius:50%;width:26px;height:26px;line-height:1;font-size:15px;color:#32585a}
+#zones,#water,#light,#cams{display:flex;gap:4px}#zones{background:#e7e9df;padding:4px;border-radius:6px}
+#zones button{flex:1;font-weight:500;padding:6px 0;white-space:nowrap}
+#zones button:first-child{flex:1.37}
+#zones button:nth-child(7){flex:1.55}
+#nearby{margin-top:12px;border-bottom:1px solid #cbd8d2;padding-bottom:10px}
+#places05,#focus05{display:flex;align-items:stretch;gap:4px;flex-wrap:wrap}
+#places05 button{color:#2f5052;border:1px solid #b8ceca;background:#edf2ed;padding:6px 7px;font-size:12px;flex:1 1 22%;white-space:nowrap}
+#places05 button[aria-pressed=true]{background:#1f535c;color:#fff;border-color:#1f535c}
+#focus05{margin-top:7px}
+#focus05 button{font-size:12px;padding:4px 6px;color:#635035}
+#focus05 button[aria-pressed=true]{background:#e8d9b9;color:#55360c}
+#focus05 button:hover,#places05 button:hover:not([aria-pressed=true]){background:#fff1d2}
+#rooms.inside button:nth-child(n+9){grid-column:span 2;background:#eae1c9;color:#774623}
+#rooms.inside button:nth-child(n+9)[aria-pressed=true]{background:#744623;color:white}
+@media(max-width:390px){#places05 button{flex-basis:30%}#zones button{font-size:12px}#focus05 button{min-height:35px}}
+article{padding:clamp(14px,2.1vh,26px) 0 15px}
+.index{font-size:12px;color:#8c5b38;letter-spacing:.02em}
+h2{font-size:clamp(23px,1.8vw,30px);letter-spacing:.04em;line-height:1.45;margin:5px 0;font-weight:600;color:#183e41}
+.description,.note p,dialog p{font-size:13px;line-height:1.8;color:#496163}
+#cams{flex-wrap:wrap;gap:7px;margin:13px 0}
+#cams button,.links a{border:1px solid #cbd2c9;background:transparent;color:#284a4c;font-size:12px;padding:6px 9px}
+#cams button[aria-pressed=true]{background:#e2ece2;border-color:#46817a;color:#124e4b}
+#cams button:hover,.links a:hover{background:#e5ede3}
+.links a{border:0;padding:0;font-weight:600;color:#356c68}
+.links a:last-child{font-weight:400;color:#835332}
+.row{padding:clamp(11px,1.8vh,20px) 0;border-top:1px solid #d6d9cc}
+.rowhead b{font-size:14px;letter-spacing:.03em}
+#height{font:16px Georgia,serif;font-variant-numeric:tabular-nums;color:#256967}
+#water{margin:11px 0 0}#water button{flex:auto;font-size:13px;border:1px solid #cbd2c9;padding:6px 7px}
+#light button,#route,#addnote{padding:4px 12px;font-size:13px}
+#light button:not([aria-pressed=true]),#route:not([aria-pressed=true]),#addnote{background:#e5e8dc}
+#light button:hover,#route:hover,#addnote:hover{background:#cbdcce;color:#213e42}
+#time{min-width:45px;flex:1;accent-color:#a55a32;cursor:pointer}
+.railBar{margin:10px 0 6px}
+#pause,#speed{font-weight:600;color:#215856;padding:4px 6px;font-size:13px}
+#pause{background:#dce8df;border-radius:50%;width:29px;height:29px;padding:0}
+#leg{font-size:12px;font-variant-numeric:tabular-nums;color:#695942}#leg b{font-weight:500}
+.note p{margin-top:8px}footer{font-size:10.5px;color:#65736c;margin-top:auto;padding-top:8px;letter-spacing:.03em}
+dialog{width:min(470px,94vw);max-height:90dvh;padding:28px;border:0;border-radius:9px;background:#faf7ee;color:#284747;box-shadow:0 14px 74px #102a2a55}
+dialog::backdrop{background:#092b35a6;backdrop-filter:blur(4px)}dialog p{margin:10px 0}
+dialog small{color:#905835}dialog label{font-size:13px}
+dialog textarea,pre{border:1px solid #bdc9bc;margin:9px 0;width:100%;padding:11px;display:block;resize:vertical;border-radius:4px;background:#fffdfa;color:#213e42}pre{border:0;background:#e2e9de;white-space:pre-wrap;word-break:break-word;font:12px/1.6 inherit;max-height:210px;overflow:auto}
+.dialogActions{justify-content:start}#copy{color:white;background:#215d5d}#notice{display:block;font-size:12px;color:#3b6f5a;margin-top:9px}.x{float:right;font-size:12px}
+@media(min-width:801px) and (max-height:795px){.inner{padding:14px 19px}.top{margin-bottom:9px}article{padding:12px 0}.row{padding:10px 0}.description,.note p{line-height:1.58}#cams{margin:9px 0}.railBar{margin:5px 0}.note p{margin-top:4px}#water{margin-top:8px}}
+@media(max-width:1000px){#heading{left:17px;top:16px}.rose{display:none}#tools{right:16px;top:16px}#tools button{padding:5px 8px}.lower{left:17px;right:16px;bottom:17px}}
+@media(max-width:800px){#atlas{display:block;height:auto}#stage{height:53svh;min-height:290px;max-height:740px;position:sticky;top:0;z-index:5}aside{overflow:visible}.inner{padding:14px 19px 30px}.top{margin-bottom:10px}#zones button,#water button{min-height:38px}.lower{bottom:15px}#current small{font-size:10px}#current h1{font-size:22px}#meta{font-size:11px}.description,.note p{font-size:14px}.row{padding:14px 0}#compass{width:39px;height:39px}#compass svg{width:25px;height:25px}#compass span{top:-18px}#heading b{font-size:17px}#heading small{display:none}#tools button{padding:6px 8px}#tools{top:11px;right:11px}#heading{left:14px;top:18px}#cams button{padding:8px 11px}#light button,#route,#addnote{padding:7px 14px}.pin{padding:4px 7px;font-size:11px}.links a{padding:4px 0}}
+@media(max-width:380px){#heading b{font-size:14px}#tools button{padding:6px}#heading{left:10px}#tools{right:8px}.inner{padding-inline:14px}}
+@media(max-height:560px) and (orientation:landscape){#stage{position:relative;height:78vh}}
+.links{flex-wrap:wrap;justify-content:flex-start;gap:6px 15px;margin-top:13px}.links a{padding-block:2px}#light{flex-wrap:wrap}#light button{white-space:nowrap}
+@media(max-width:359px){#light button{padding:4px 8px}}
+
+#stroll{margin-top:15px;padding:11px 0 13px;border-bottom:1px solid #cad7cd}
+#eyeheight,#distance{font-size:11.5px;color:#4f6769;font-variant-numeric:tabular-nums}
+#rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:9px}
+#rooms button{font-size:12px;font-weight:500;line-height:1.32;min-height:33px;padding:5px 0;background:#e6ece5;color:#1d4d4c}
+#rooms button:last-child{font-size:11px;letter-spacing:-.04em}
+#rooms button:hover{background:#d0e4e1}#rooms button[aria-pressed=true]{background:#205456;color:#fff}
+#strollbar{display:flex;gap:7px;align-items:center;margin-top:9px}
+#strollbar button{font-size:12px;background:#ecdfcc;color:#7a462c;padding:5px 8px}#walkPlay{min-width:30px}#along{min-width:53px;flex:1;accent-color:#ad6d38;cursor:pointer}#distance{width:45px;text-align:right}
+#toFull{display:block;margin-top:6px;font-size:13px}
+@media(min-width:801px) and (max-height:815px){#stroll{margin-top:1px;padding:8px 0}#rooms{margin-top:4px}#rooms button{min-height:28px}}
+@media(max-width:800px){#stroll{padding-top:0}#rooms button{min-height:39px}}
+
+#festhome{margin-top:13px;padding-bottom:10px;border-bottom:1px solid #ced9d3}
+#autoShow{color:#9c562d;font-size:12px;line-height:1.4;padding:4px 8px;background:#ecdfcc}
+#autoShow[aria-pressed=true]{background:#a65937;color:white}
+#events{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+#events button{padding:6px 2px;background:#e1e9ed;color:#1b4960;font-size:12px;white-space:nowrap}
+#events button:is(:hover,[aria-pressed=true]){background:#214c65;color:#fff}
+#festbar{display:flex;align-items:center;gap:5px;margin-top:6px}
+#ftime{flex:1;accent-color:#b87643;min-width:48px}
+#ftick{font-size:11px;color:#3e5c65;font-variant-numeric:tabular-nums}
+#fpause,#restart{background:#f1e9db;color:#6b4426;font-size:12px;height:27px;padding:3px;min-width:29px}
+#restart{font-size:17px;line-height:1}#ftip{font-size:11.5px;color:#547276;line-height:1.55;margin-top:5px}#ftip:empty{display:none}
+#zones button:last-child{flex:1.64;border:1px solid #b3c7c2}
+#stroll{margin-top:0}#rooms button:last-child{font-size:11.5px}
+#festivalTag{font-size:11px}
+@media(max-width:800px){#events button{min-height:37px}#festhome{margin-block:10px}}
+#cams{max-height:257px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#87aaa3 transparent} #cams button{line-height:1.55}
+@media(max-width:800px){#cams{max-height:none;overflow:visible}}
+#rooms.outside button:nth-child(5){grid-column:span 2}#rooms.outside button:nth-child(n+5){font-size:11.5px;padding-inline:2px;background:#ebe2cf;color:#734d2e}
+#rooms.outside button:nth-child(n+5):is(:hover,[aria-pressed=true]){background:#92502a;color:white}
+#zones button:nth-last-child(2){flex:1.64}#zones{gap:3px}#zones button{padding-inline:1px;white-space:nowrap}
+#windowTools{margin:0 0 8px;padding:12px 0;border-bottom:1px solid #cad5cc}
+#windowTools .shift{display:flex;align-items:center;gap:10px;margin:8px 0;color:#47716f;font-size:12px}
+#lateral{min-width:40px;flex:1;accent-color:#b17940}#glideBtn{font-size:12px;padding:5px 10px;background:#ebe2cf;color:#734d2e}
+#glideBtn[aria-pressed=true]{background:#a4522d;color:#fff}
+#poolTools{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-size:12px}
+#poolLamps{display:flex;gap:3px;flex:1;padding:3px;border-radius:8px;background:#e3ebe9}
+#poolLamps button{flex:1;padding:5px 0;font-size:12px;background:transparent;color:#25505a}
+#poolLamps button[aria-pressed=true]{background:#204b52;color:#fff8e8;box-shadow:0 1px 3px #1b353833}
+#poolLamps button:hover:not([aria-pressed=true]){background:#fff9e9;color:#533919}
+@media(max-width:800px){#poolLamps button{padding-block:8px}}
+#relight{display:flex;gap:4px}#relight button{flex:1;padding:5px 2px;color:#23465b;background:#deeaef;font-size:12px}
+#relight button[aria-pressed=true]{background:#224c63;color:white}
+
+.landmarks{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
+.landmarks button{background:#eeeadf;color:#665331;padding:6px 3px;font-size:12px}
+.landmarks button:is(:hover,[aria-pressed=true]){background:#956036;color:#fff}
+@media(max-width:800px){.landmarks button{min-height:34px}}
+
+#light button{padding:5px 10px}#light button:nth-child(4){order:-1}#light button:first-child{order:-2}
+#filmbar{margin:8px 0 0;display:flex;gap:6px;align-items:center}
+#filmbar button{flex:1;padding:4px 8px;font-size:12px;letter-spacing:.02em;border:1px solid #ccd3c6}
+#filmbar button[aria-pressed=true]{border-color:#225b5c}
+#filmbar button:before{content:"";display:inline-block;border:1px solid currentColor;border-radius:50%;width:6px;height:6px;vertical-align:1px;margin-right:6px}
+#filmbar button[aria-pressed=true]:before{background:#f4cd8a;border-color:#f4cd8a}
+@media(max-width:365px){#light button{padding:4px 8px}}
+
+#materialStep a{font-size:12px}#finishes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-block:8px 3px}
+#finishes button{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-width:0;padding:6px 1px;font-size:13px;background:#e5e8dc}
+#finishes button[aria-pressed=true]{background:#225b5c}#finishes button:not([aria-pressed=true]):hover{background:#c8daca}
+#finishes button:before{content:"";width:11px;height:11px;border-radius:50%;border:1px solid #fff8;box-shadow:0 0 0 1px #15353c17;background:linear-gradient(130deg,#aaa498 62%,#45739b 62%)}
+#finishes button:nth-child(2):before{background:linear-gradient(130deg,#f2d2a1 62%,#254b78 62%)}
+#finishes button:nth-child(3):before{background:linear-gradient(130deg,#bf7651 62%,#506958 62%)}
+#finishes button:nth-child(4):before{background:linear-gradient(130deg,#577786 62%,#c59453 62%)}
+#stoneViews{display:flex;align-items:center;justify-content:space-between;gap:3px}
+#stoneViews button{font-size:12px;padding:5px 0 3px;flex:1;color:#35625e;border-radius:0}
+#stoneViews button[aria-pressed=true]{background:transparent;box-shadow:inset 0 -2px #ba8054;font-weight:650;color:#1a4846}
+
+/* 双时长导览。字幕和进度控件分开，取景区可直接拖动。 */
+.filmButtons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.filmButtons :is(#autoShow,#watch90){font-size:12.5px;letter-spacing:.03em;padding:8px 3px;line-height:1.42}
+#watch110:not([hidden]){display:flex;align-items:center;justify-content:space-between;width:100%;font-size:13px;letter-spacing:.04em;background:#194347;color:#fff8eb;margin-top:8px;padding:11px 12px}
+#watch110 span{font-size:11px;color:#ffe1a6;letter-spacing:.02em}
+#watch110:not([hidden]):hover{background:#0f363a}
+#watch90:hover,#autoShow:hover{background:#ead0ab}
+#soundShow{margin-left:auto;font-size:11px;color:#536c69;padding:3px 6px;background:transparent}
+#soundShow:hover{background:#dfebe6}#soundShow[aria-pressed=true]{color:#205456}
+body[data-film]{overflow:hidden}
+body[data-film] #atlas{display:block;height:100dvh}
+body[data-film] #stage{position:fixed;inset:0;z-index:10;width:100vw;height:100vh;height:100dvh;max-height:none;min-height:0}
+body[data-film] aside,body[data-film] #tools,body[data-film] #heading,body[data-film] .lower{visibility:hidden}
+body[data-film] #stage:before{background:linear-gradient(#05171d46,transparent 14%)}
+body[data-film] #stage:after{background:linear-gradient(0deg,#07161dd9 0,#0c1b2861 13%,transparent 31%)}
+#cinematic{z-index:4;position:absolute;inset:0;pointer-events:none;color:#fffaec;--mx:clamp(24px,5.1vw,105px);--safe:max(env(safe-area-inset-bottom),14px)}
+#warmCut{position:absolute;inset:0;background:radial-gradient(ellipse at 44% 42%,#fffde7,#f6ce96 52%,#b5784b);opacity:0}
+#reelTitle{position:absolute;top:5.95%;left:var(--mx);width:clamp(217px,29.1667vw,628px);height:auto;pointer-events:none}
+#verse{font:normal clamp(20px,1.86vw,36px)/1.58 "Noto Serif SC","Songti SC","STSong",SimSun,serif;letter-spacing:.115em}
+#subtitles{position:absolute;bottom:calc(max(10.4%,58px) + var(--safe));left:var(--mx);right:var(--mx);text-shadow:1px 2px 6px #00161d,0 0 17px #041922c9}
+#verse{letter-spacing:.08em;text-wrap:pretty}
+#locator{display:flex;align-items:center;gap:12px;color:#fff0d3;font-size:clamp(11px,.88vw,16px);letter-spacing:.16em;margin-top:7px}
+#reelNum{font:normal 1.15em Georgia,serif;color:#ffda99;display:flex;align-items:center;gap:11px}
+#reelNum:after{content:"";width:32px;height:1px;background:#ffe6b3b0}
+#transport{display:flex;align-items:center;position:absolute;bottom:var(--safe);left:calc(var(--mx) - 9px);right:calc(var(--mx) - 9px);gap:clamp(6px,1.04vw,21px);font-variant-numeric:tabular-nums;pointer-events:auto;opacity:.8;transition:opacity .35s}
+#transport:hover,#transport:focus-within{opacity:1}
+#transport button{white-space:nowrap;background:transparent;color:#fff9e3;font-size:13px;line-height:1.5;padding:7px 9px;border-radius:5px;text-shadow:0 1px 5px #001a21}
+#transport button:hover{background:#ffefd424}
+#transport #filmPause{font-size:15px;text-align:center;min-width:37px;padding-inline:6px}
+#filmSeek{margin:0;flex:1;min-width:45px;accent-color:#ffda95;cursor:pointer;height:24px}
+#filmClock{font-size:12px;letter-spacing:.04em;white-space:nowrap;color:inherit}
+@media(max-width:720px){
+ #cinematic{--mx:24px;--safe:max(env(safe-area-inset-bottom),10px)}
+ #transport{gap:2px}#transport button{font-size:12px;padding:8px 6px;min-height:40px}
+ #filmClock{font-size:10.5px;margin-inline:4px}#verse{font-size:clamp(17px,3.5vw,22px);letter-spacing:.05em}
+ #reelTitle{width:min(62vw,266px);top:8%}
+ #locator{letter-spacing:.08em;font-size:10.5px;gap:7px}#reelNum{gap:6px}#reelNum:after{width:18px}
+}
+@media(max-width:520px){#transport{display:grid;grid-template-columns:auto 1fr auto auto auto}#filmSeek{grid-column:1/-1;grid-row:1;width:100%}#subtitles{bottom:calc(var(--safe) + 95px)}}
+@media(max-height:510px) and (orientation:landscape){#cinematic{--safe:max(env(safe-area-inset-bottom),1px)}#verse{font-size:16px}#locator{margin-top:1px;font-size:10px}#subtitles{bottom:calc(43px + var(--safe))}}
+@keyframes unfoldAtlas{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){body[data-back] :is(aside,#heading,.lower,#tools){animation:unfoldAtlas .56s ease-out both}}
+
+/* 只在主动展开时占用额外版面。 */
+#soundwalk{margin:7px 0;padding:5px 0;border-block:1px solid #2d53521e}
+#soundwalk .rowhead{gap:6px}
+#soundwalk button,#sunPlay{padding:5px 8px;font-size:12px}
+#walkSound:before{content:'♫';margin-right:7px;color:#916137}
+#walkSound[aria-pressed=true]:before{color:#ffdc94}
+#showTracks{color:#285251}
+#areaTunes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px 0}
+#areaTunes button{background:#ebe7dc;padding:6px 1px}
+#areaTunes button:is(:hover,[aria-pressed=true]){background:#26585a;color:#fffbed}
+.soundLine,#sunstrip{display:flex;align-items:center;gap:7px;font-size:12px;color:#425751;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.soundLine{justify-content:space-between;padding-inline:6px}
+#walkVolume{width:26%;min-width:42px;accent-color:#276567}
+#sunstrip{margin:7px 0 0;gap:10px}
+#sunSeek{appearance:none;background:transparent;flex:1;min-width:44px;height:26px;cursor:pointer;margin:0}
+#sunSeek::-webkit-slider-runnable-track{height:6px;border-radius:7px;background:linear-gradient(90deg,#dcad58,#df8851 22%,#b87678 38%,#676690 56%,#324e75 74%,#182d4c)}
+#sunSeek::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;margin-top:-4px;border:2px solid #fff9ee;background:#23545b;box-shadow:0 0 0 1px #23545b}
+#sunSeek::-moz-range-track{height:6px;border-radius:7px;background:linear-gradient(90deg,#dcad58,#df8851 22%,#b87678 38%,#676690 56%,#324e75 74%,#182d4c)}
+#sunSeek::-moz-range-thumb{border:2px solid #fff9ee;background:#23545b}
+#sunPlay{min-width:67px;border:1px solid #cbd2c8}
+#sunClock{display:inline-block;min-width:42px;text-align:right}
+@media(max-width:800px){#soundwalk button,#sunPlay{min-height:36px}}
+
+#wharf,#setOptions{display:flex;align-items:center;gap:4px}
+#wharf{margin-top:8px}
+#setOptions{background:#eae6db;border-radius:5px;padding:3px;flex:1}
+#setOptions button{flex:1}
+#wharf button{font-size:12px;white-space:nowrap;padding:6px 5px}
+#hearPiano{margin-left:3px;border:1px solid #d6c09b;min-width:26%}
+#hearPiano[aria-pressed=true]{background:#7c5134;color:#fff9ed}
+#pairRooms{margin-top:5px}
+#pairSpots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+#pairSpots button{padding:6px 1px;color:#345653;font-size:12px;white-space:nowrap;background:#e6ece5}
+#pairSpots button[aria-pressed=true]{background:#225457;color:#fff1d6}
+#pairTools{padding:7px 8px 5px;background:#f2f1e7;border-bottom:1px solid #ccd7cf}
+.pairRow{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.pairRow button{padding:5px 7px;font-size:12px;background:#e6e8dd;color:#375752;white-space:nowrap}
+#pairHold{width:31px;color:#fff6e5;background:#235557}
+#pairSlow[aria-pressed=true]{background:#865934;color:#fff6df}
+#pairMeet{background:#efdfbf;color:#754821}
+#pairSeek{accent-color:#9a6136;min-width:39px;width:20%;flex:1;cursor:pointer}
+#pairTitle{font:500 12px/1.5 "Microsoft YaHei",sans-serif;color:#674a28;background:#efe3ce;letter-spacing:.035em}
+#pairTitle:before{content:"◎";margin-right:4px}
+#pairTitle[aria-pressed=true]{background:#85542e;color:#fff9e9}
+#pairTitle[aria-pressed=true]:before{content:"●"}
+#pairRoll{padding:5px 1px;color:#205054;background:none;border-radius:0}
+#pairRoll:hover{text-decoration:underline}
+#pairTools .pairRow+.pairRow{margin-top:4px}
+#pairRooms button:hover{box-shadow:inset 0 -2px #c68948}
+#pairRooms button:focus-visible{outline:2px solid #bb6e30;outline-offset:1px}
+@media(max-width:800px){#pairRooms button{min-height:35px}}
+#rideDock{margin:7px 0}
+#board28{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 10px;background:#193f46;color:#fff3cc;font-size:13px;font-weight:600}
+#board28 span{font-size:11px;color:#d5e8d7;font-weight:400}
+#board28:hover{background:#28545a}
+#timetable.travelOpen{margin:6px 0;padding:10px 11px;background:#f3f1e6;border:1px solid #c9d2c5;border-radius:7px}
+#railViews,#stopList,#link28,#transferLinks{display:flex;align-items:center;gap:4px}
+#railViews{margin-top:8px}
+#platformControls:not([hidden]){display:flex;gap:4px;margin:0 0 7px}
+#platformControls button{flex:1;padding:7px 3px;font-size:12px;line-height:1.25;color:#1e4f50;background:#e6eeea;border-color:#b5cfc8}
+#platformControls #seeFriends[aria-pressed=true]{color:#fffcf0;background:#876235;border-color:#7a5828}
+#platformControls #nextPlatform{flex:1.51;color:#fff8df;background:#22615f;border-color:#1c5152}
+#platformControls button:hover{filter:brightness(.93)}
+#stopList{gap:2px;margin:7px 0 8px}
+#railViews button,#stopList button,#link28 button{flex:1;padding:6px 2px;min-width:0;white-space:nowrap;font-size:12px;border-radius:4px}
+#stopList button{font-size:11px;background:none;color:#375a58;padding:6px 0}
+#stopList button:nth-child(n+6){flex:1.4}
+#stopList button:hover,#railViews button:hover,#link28 button:hover{background:#d2e1d6;color:#234447}
+#stopList button[aria-pressed=true]{color:#fff7d9;background:#876235}
+#railViews button[aria-pressed=true]{background:#205456;color:#f9f6dd}
+#transferLinks{flex:2;min-width:0}
+#railVignettes:not([hidden]){display:grid;align-items:stretch;grid-template-columns:1fr 1.1fr 1fr;gap:4px;margin-top:6px}
+#railVignettes button{font-size:12px;background:#efe2c3;color:#614831;padding:7px 0;letter-spacing:.02em;white-space:nowrap;border-radius:4px}
+#railVignettes #watchLoop{grid-column:1/-1;background:#235257;color:#ffe9bf;letter-spacing:.06em}
+#railVignettes #watchLoop:hover{background:#154047}
+#loopMark{position:absolute;inset:auto;height:auto;width:min(calc(100vw - 2*var(--mx)),clamp(263px,29vw,494px));aspect-ratio:880/148;pointer-events:none;right:var(--mx);bottom:calc(var(--safe) + 72px)}
+@media(max-width:1080px){#loopMark{bottom:auto;top:max(14px,env(safe-area-inset-top))}}
+#railVignettes button:hover{background:#e5d1a4}
+#railVignettes button[aria-pressed=true]{color:#fff4d9;background:#875e35}
+#link28 button{background:transparent;border:1px solid #b7c8c1;color:#295159}
+#lineProfile{display:block;width:100%;height:46px;overflow:visible}
+#trackinfo{font-size:11px;letter-spacing:-.2px;gap:4px;color:#577169}
+#altitude28{font-variant-numeric:tabular-nums}
+#rideBase:empty{display:none}
+@media(max-width:470px){#current[data-platform] h1{letter-spacing:.05em;font-size:clamp(16.5px,5.25vw,22px);text-wrap:balance}#current[data-platform] #meta{letter-spacing:.012em}}
+@media(max-width:800px){#railViews button,#stopList button,#link28 button{min-height:33px}}
+
+
+#watchJourney:not([hidden]){display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 12px;background:#8b412b;color:#fff9ed;border-color:#6a321e;font-size:13px;letter-spacing:.04em}
+#watchJourney:not([hidden]):hover{background:#74351f}
+#watchJourney span{font-size:11px;color:#ffe9b2;letter-spacing:.015em}
+body[data-reel="158"] #subtitles{pointer-events:none}
+</style><link rel="icon" type="image/svg+xml" href="rose.svg"><style>@media (max-width:800px) and (min-height:561px){
+        
+        #stroll:has(>#strollbar:not([hidden])){display:contents}
+        #strollbar{--stage-h:clamp(290px,53svh,740px)}
+        #distance{width:50px;white-space:nowrap}
+        
+        #strollbar:not([hidden]){order:-1;position:sticky;top:var(--stage-h);z-index:3;align-self:stretch;gap:9px;
+        background:#f8f6ee;padding:6px 0;border-bottom:1px solid #c5d5cd;margin:-14px 0 12px}
+        #strollbar:not([hidden]) button{min-width:40px;min-height:39px;border-radius:5px;font-size:14px}
+        #strollbar:not([hidden]) input{min-height:38px;max-width:100%;touch-action:pan-y;accent-color:#a76734}
+        #strollbar:not([hidden]) button:first-child{background:#164a4d;color:white}
+    }</style><style>.voyageLinks{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:14px}.voyageLinks a,.voyageLinks button{color:#f4dbad;background:transparent;padding:7px 3px;text-decoration:none;font:inherit;border:0;border-bottom:1px solid #f4dbad60;border-radius:0;cursor:pointer}.voyageLinks a:hover,.voyageLinks button:hover{color:white}.voyageBar{margin:8px auto;width:min(230px,70vw);height:4px;background:#436472;accent-color:#ffd7a3;border:0;border-radius:4px;overflow:hidden}.voyageBar::-webkit-progress-bar{background:#436472}.voyageBar::-webkit-progress-value{background:#ffd7a3}#load span,#wait span{font-variant-numeric:tabular-nums}</style></head>
+<body>
+<div id="load" role="status" aria-live="polite">
+ <svg viewBox="0 0 134 134" aria-hidden="true" fill="none" stroke="currentColor">
+  <circle cx="67" cy="67" r="48" stroke-opacity=".38" stroke-width=".8"/>
+  <circle cx="67" cy="67" r="43" stroke-dasharray="1 5.754" opacity=".66" stroke-width="3"/>
+  <path opacity=".75" d="M67 9v15m0 86v15M9 67h15m86 0h15M31 31l6 6m60 60 6 6M31 103l6-6m60-60 6-6"/>
+  <path stroke="none" fill="currentColor" d="M67 28l5 29 9-4-4 9 11 5-11 4 4 10-9-4-5 29-5-29-10 4 5-10-11-4 11-5-5-9 10 4z"/>
+  <path d="M67 35l-3 30 3 2-3 2 3 28V35M67 67l9 0-4 2z" stroke="none" fill="#aa7b42"/>
+  <g class="beacon"><path d="M67 19A48 48 0 0 1 115 67" stroke-width="1.45"/><circle cx="115" cy="67" r="2.54" fill="currentColor"/></g>
+ </svg>
+ <b>浮桥大港</b>
+ <span>正在展开全岛模型…</span>
+</div>
+<main id="atlas">
+ <section id="stage" aria-label="全岛模型">
+  <canvas id="world" aria-label="全岛三维模型，拖动可环视，滚轮缩放，按住 Shift 拖动平移"></canvas>
+  <svg id="overlay" aria-hidden="true"></svg>
+  <div id="heading"><div class="rose" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="currentColor"/><circle cx="26" cy="26" r="17" fill="none" stroke="currentColor" opacity=".48"/><path d="M26 0l4 21 15-12-12 14 19 3-19 3 12 15-15-12-4 20-4-20-15 12 12-15-19-3 19-3L7 9l15 12z" fill="currentColor"/><circle cx="26" cy="26" r="3.5" fill="#26424a"/></svg></div>
+   <div><b>潮汐圣山 · 浮桥大港</b><small>MONT-MARÉE　/　PONT-FLOTTANT</small></div></div>
+  <div id="tools"><button id="labelBtn" aria-pressed="false">标记</button><button id="shot">留影</button><button id="reset">复位</button></div>
+  <div id="points"></div>
+  <div class="lower"><div id="current"><small id="kicker">00　/　全岛鸟瞰</small><h1 id="spot">山海之间</h1><div id="meta"></div></div>
+  <div id="compass" title="北向"><span>北</span><svg viewBox="0 0 34 34"><path d="M17 0 24 28 17 23 10 28Z" fill="currentColor"/><path d="M17 0v23l-7 5Z" fill="#f2b361"/></svg></div></div>
+  <section id="cinematic" hidden aria-label="潮汐的一昼夜">
+   <canvas id="filmBridge" aria-hidden="true" width="1" height="1" style="pointer-events:none;opacity:0"></canvas><div id="warmCut"></div>
+   <canvas id="reelTitle" width="1120" height="312" role="img" aria-label="潮汐的一昼夜 · Un Jour de Marée">潮汐的一昼夜</canvas>
+   <canvas id="loopMark" width="880" height="148" hidden aria-label="潮风环线行程与实时轨面高度"></canvas>
+   <div id="subtitles"><p id="verse"></p><div id="locator"><span id="reelNum"></span><span id="waypoint"></span></div></div>
+   <div id="transport">
+    <button type="button" id="filmPause" aria-label="暂停导览">Ⅱ</button>
+    <input id="filmSeek" type="range" aria-label="电影进度" min="0" max="90" step=".01" value="0">
+    <output id="filmClock">0:00 / 1:30</output>
+    <button type="button" id="filmAudio" aria-pressed="false">开启声音</button>
+    <button type="button" id="cutLen" title="切换时长">换 60 秒</button>
+    <button type="button" id="filmExit" title="按 Esc 或拖动画面，留在当前场景">退出</button>
+   </div>
+  </section>
+ </section>
+ <aside>
+  <div class="inner">
+   <div class="top"><div class="edition">场景细模　/　<a href="index.html" style="color:inherit;letter-spacing:.08em">回到港口 ↗</a></div><button id="help" aria-label="操作说明">?</button></div>
+   <nav id="zones" aria-label="选择区域"></nav>
+   <section id="nearby" hidden aria-label="二期新景">
+    <div id="places05" role="group" aria-label="选择新景"></div>
+    <div id="focus05" role="group" aria-label="选择取景"></div>
+    <div id="wharf" hidden>
+     <div id="setOptions" role="group" aria-label="独琴亭布景"></div>
+     <button id="hearPiano" type="button" aria-pressed="false" title="开启该地点的漫步配乐">听钢琴</button>
+    </div>
+   </section>
+   <section id="festhome" aria-label="云岛演出">
+    <div class="rowhead"><b>潮汐的一昼夜</b><button id="soundShow" aria-pressed="false" title="导览原声">导览原声</button></div>
+    <button type="button" id="watchJourney" title="海雾观景站上车，风铃渡下车，换乘浮光缆车"><b>▶　去风铃渡</b><span>跟拍旅客　2 分 44 秒</span></button>
+    <button type="button" id="watch110"><b>▶　长镜头版</b><span>四间小店　110 秒</span></button>
+    <div class="filmButtons"><button id="autoShow">看一圈 · 60 秒</button><button id="watch90">剧场版 · 90 秒</button></div>
+    <div id="pairRooms" hidden>
+     <div id="pairSpots" role="group" aria-label="四间小店的人物近景"></div>
+     <div id="pairTools" hidden>
+      <div class="pairRow">
+       <button id="pairHold" type="button" aria-label="暂停人物动作">Ⅱ</button>
+       <input id="pairSeek" type="range" min="0" max="8" step=".01" value="0" aria-label="人物动作进度">
+       <button id="pairSlow" aria-pressed="false" type="button" title="切换半速与原速">半速</button>
+       <button id="pairMeet" title="停在顾客和店主对视的一刻" type="button">看对视</button>
+      </div>
+      <div class="pairRow"><button type="button" id="pairTitle" aria-pressed="false" title="12 秒循环跟拍。再点一次回到双人近景，拖动画面可以自由构图。">跟拍可颂</button><button type="button" id="pairRoll" title="从进屋前开始播放长镜头">看入店镜头　↗</button></div>
+     </div>
+    </div>
+    <div id="rideDock"><button type="button" id="board28">乘 28 号环线<span>白崖 · 风铃渡 · 星潮仪　↗</span></button></div>
+    <section id="soundwalk" aria-label="漫步配乐">
+     <div class="rowhead"><button type="button" id="walkSound" aria-pressed="false">漫步配乐 · 关</button><button type="button" id="showTracks" aria-expanded="false" aria-controls="songList">12 处听景 ＋</button></div>
+     <div id="songList" hidden>
+      <div class="soundLine"><output id="nowPlaying"></output><input id="walkVolume" type="range" min="0" max="100" step="1" value="68" aria-label="漫步音量"></div>
+      <div id="areaTunes" role="group" aria-label="前往并听取各地配乐"></div>
+     </div>
+    </section>
+    <div id="events"></div>
+    <div class="landmarks"><button id="northBtn">北岬灯塔与教堂</button><button id="laneBtn">沿守灯街散步</button></div>
+    <div id="festbar" hidden><button id="fpause" aria-label="暂停演出">Ⅱ</button><input type="range" id="ftime" min="0" max="58" step=".015" aria-label="演出进度"><output id="ftick">0:00</output><button id="restart" title="从头看" aria-label="重新开始">↻</button></div>
+    <div id="ftip"></div>
+    <div id="poolTools" hidden>
+     <b>照水灯</b><div id="poolLamps" role="group" aria-label="天泉与悬空水池照水灯"></div>
+    </div>
+   </section>
+   <section id="windowTools" aria-label="窗边观察" hidden>
+    <div class="rowhead"><b>沿窗看一看</b><button id="glideBtn" type="button" aria-pressed="false">左右走动</button></div>
+    <div class="shift"><span>左</span><input type="range" min="-1" max="1" step=".005" value="0" id="lateral" aria-label="站在窗外左右平移"><span>右</span></div>
+    <div id="relight" role="group" aria-label="这间房的灯"></div>
+   </section>
+   <section id="stroll"><div class="rowhead"><b id="walklabel">进屋看看</b><span id="eyeheight">视高 1.60 m</span></div>
+    <div id="rooms"></div>
+    <div id="strollbar" hidden><button type="button" id="walkPlay" aria-label="暂停脚步">Ⅱ</button>
+     <input type="range" id="along" min="0" max="10" step=".005" value="0" aria-label="步行距离">
+     <output id="distance"></output><button id="exitWalk">退出</button>
+    </div>
+    <a id="toFull" href="island.html#W0" target="_blank" rel="noopener" hidden>打开细模版，走进各处室内 ↗</a>
+   </section>
+   <section class="row tides"><div class="rowhead"><b>海湾潮位</b><output id="height">+0.80 m</output></div><div id="water"></div></section>
+   <section class="row light"><div class="rowhead"><b>光线</b><div id="light" role="group" aria-label="时段和天气"></div></div>
+    <div class="rowhead" id="filmbar"><button id="film" aria-pressed="true" title="切换电影调色和基础光照">电影光影</button><button id="holdLight" aria-pressed="false" title="换机位时保留选定的光线">固定光线</button></div>
+    <div id="sunstrip">
+     <button type="button" id="sunPlay" aria-pressed="false" title="播放日落到入夜的光影变化">看日落</button>
+     <input id="sunSeek" type="range" min="0" max="90" value="0" step=".05" aria-label="日落至入夜">
+     <output id="sunClock" for="sunSeek">17:06</output>
+    </div></section>
+   <section id="materialStep" class="row"><div class="rowhead"><b>主岛配色</b><a href="index.html#plates">看图版 ↗</a></div>
+    <div id="finishes" role="group" aria-label="桥与住宅的配色"></div>
+    <div id="stoneViews" role="group" aria-label="桥与住宅取景"></div>
+   </section>
+   <article id="region">
+    <div class="index" id="areaMini"></div><h2 id="place"></h2><p class="description" id="lead"></p>
+    <div id="cams"></div>
+    <div class="links" id="jump"></div>
+   </article>
+   <div id="rideBase"><section class="row" id="timetable"><div class="rowhead"><b>28 号潮风环线</b><button id="route" aria-pressed="false">看线路</button></div>
+    <div class="railBar"><button id="pause" aria-label="暂停电车">Ⅱ</button><input type="range" id="time" step=".1" min="0" max="320" value="17" aria-label="电车行程"><button id="speed" aria-label="播放倍速">1×</button></div>
+    <div id="leg"></div>
+    <div id="travel28" hidden>
+     <div id="railViews" role="group" aria-label="电车视角"></div>
+     <svg id="lineProfile" aria-label="七站高度图，港口沿白崖上山，经东湾螺旋回港" viewBox="0 0 291 45"></svg>
+     <div class="rowhead" id="trackinfo"><span id="railRoute"></span><output id="altitude28"></output></div>
+     <div id="stopList" role="group" aria-label="前往车站"></div>
+     <div id="platformControls" role="group" aria-label="站台候车" hidden><button id="againPlatform">再看一班</button><button id="seeFriends" aria-pressed="false" title="保留当前时刻，从车内看同一场送别">看窗外</button><button id="nextPlatform">下一站 →</button></div>
+     <div id="link28"><button id="depart28">从港口出发</button><span id="transferLinks"><button id="walkStation">步行换乘</button><button id="enterCable" hidden>登上缆车</button><button id="walkDial">走进星潮仪</button></span></div>
+      <div id="railVignettes" hidden role="group" aria-label="站台小景">
+       <button id="portPost" title="在港口总站看车顶换邮">港口换邮</button>
+       <button id="airPost" title="在风铃渡看回邮装车">风铃渡换邮</button>
+       <button id="wavePost" title="从站台看两个孩子隔窗挥手，再点一次看车内">隔窗挥手</button>
+       <button id="watchLoop" title="跟车拍完一整圈，行驶时有加速">▶　跟拍全程　·　2 分 12 秒</button>
+      </div>
+    </div>
+   </section></div>
+   <section class="row note"><div class="rowhead"><b>旅行手记</b><button id="addnote">记下机位 ↗</button></div><p id="ask"></p></section>
+   <footer>米制 · 北向 +Y · 竖向 +Z<span>浮桥大港</span></footer>
+  </div>
+ </aside>
+</main>
+<dialog id="guide"><form method="dialog"><button class="x">关闭</button></form><small>VIEWING GUIDE</small><h2>看山，也看山下的街</h2><p>选 A 到 E 查看主岛，选「群岛」看两侧的悬空岛。「新景」里可以登上飞艇，也能去海边听琴。点「长镜头版」看 110 秒正片，也可选 90 秒版或 60 秒精华。轻量版保留后两版。按空格暂停或继续，拖进度条选镜头。鼠标拖动、滚轮、Esc 都能在当前位置自由探索。直接用链接进入时可在下方开启原声。点店名看两人的近景，点「跟拍」让镜头贴近手中的物件，再抬回两人的表情。再点一次可回到双人近景。用「半速」放慢动作，点「看对视」暂停在他们交换眼神的时刻。空格可以继续。烟花会在蓝暮的海湾上空绽放，切到晴昼可细看岛体。进入灯船或缆车后，拖动看窗外，滚轮改变镜头视角。在「群岛」里选北岬与教堂，可经过海桥走到灯塔，再沿塔登顶。选「街窗」进入近景，左右走动或拖滑杆，能看到窗框、桌上小物、远处墙面的相对位置发生变化。开关这扇窗内的灯，只影响当前预览。进入电车近景时会暂停，点播放可看它开走。坐在客舱中播放时，视角随车移动。</p>
+<p>进入「新景 → 海上孤站」，用「留白」和「候船时分」切换布景。满潮适合拍倒影，退潮能看到登船梯、滑扣和旧线桩基。点「听钢琴」可以留在当前机位听独奏。</p><p>点「漫步配乐」随地点换曲，也能展开「12 处听景」直接到各地听音乐。漫步音量与电影原声分开控制。点「看日落」可看海湾从斜阳变到月夜，拖动色带停在喜欢的时刻，换机位也会保留。点任意天气或时段键退出时间轴。</p><p>切到「斜阳」观察石墙与海面，切到「细雨」观察玻璃。点「电影光影」可和基础光照来回对照。选「固定光线」后，在机位之间切换会保持当前时段和天气。自动导览和点放烟花会使用演出设定。</p><p>拖动环视，滚轮或双指缩放。按住 Shift 拖动、右键拖动或双指平移。点“复位”回到当前构图。也可用方向键环视和 + / − 缩放。</p>
+<p>在「进屋看看」里选目的地，会沿指定路线前进。可用空格暂停、拖动看四周、滚轮或上下键沿路径移动。双击恢复朝向。按 Esc 或点「退出」回到机位。轻量版只展示远景和街道大形。</p><p>大退潮时才能从海底看邮局。若在邮局切换到更高水位，镜头会先回到长堤上方。选「乘 28 号环线」随车环岛。点站名可跳到进站前，双击画面回正。全岛版选「站台」后，七个站名可分别看候车、上下车和送别。「看窗外」从车里看同一次送别。选「去风铃渡」跟着红帽旅客换乘。风铃渡可换缆车，星潮仪站下车可走进观测台。晴昼一圈 5 分 20 秒，蓝暮时在荒站与星潮仪站各多停十秒。全岛版点「跟拍全程」可在 2 分 12 秒内走完七站，点「隔窗挥手」可以在站台和车厢之间换视角。</p><p>“记下机位”可复制观景位置和手记。内容仅保留在当前页面，不会自动发送。</p></dialog>
+<dialog id="edit"><form method="dialog"><button class="x">关闭</button></form><small>FIELD NOTES</small><h2 id="noteTitle"></h2><p id="prompt"></p><label>想记下什么？<textarea id="idea" rows="3" placeholder="例如，书房里刚好能望见最后一班电车。"></textarea></label>
+<pre id="text"></pre><div class="dialogActions"><button id="copy">复制手记与机位</button><button id="save">保存为文本</button></div><output id="notice" role="status"></output></dialog>
+<script>
+const MAREE_FILES={"kind":"island","script":"world/island.js","audio":{"tide110":"sound/tide110.mp3","tide90":"sound/tide90.mp3","tide60":"sound/tide60.mp3","foley":"sound/foley.mp3","walk-quay":"sound/walk-quay.mp3","walk-tram":"sound/walk-tram.mp3","walk-shops":"sound/walk-shops.mp3","walk-abbey":"sound/walk-abbey.mp3","walk-clock":"sound/walk-clock.mp3","walk-beacon":"sound/walk-beacon.mp3","walk-mill":"sound/walk-mill.mp3","walk-air":"sound/walk-air.mp3","walk-veil":"sound/walk-veil.mp3","walk-stage":"sound/walk-stage.mp3","walk-post":"sound/walk-post.mp3","walk-station":"sound/walk-station.mp3","cues":{"sea":[0.111,22.6],"gulls":[22.933,3.64],"tram":[26.795,3.89],"oven":[30.907,4.55],"vinyl":[35.679,4.6],"wind":[40.501,5.04],"veil":[45.763,8.06],"gear":[54.045,5.95],"gold":[60.217,5.42],"bell":[65.859,4.87],"ebb":[70.951,7.68],"cup":[78.853,1.001],"walk":[80.076,2.285],"walla":[82.583,4.813],"clap":[87.618,1.44],"paper":[89.28,2.757],"crystal":[92.259,2.496],"stylus":[94.977,4.319],"pour":[99.518,3.082]}},"meta":40195718,"files":[["world/island-3626c9aa2fa9.bin",5242880],["world/island-7e0ad2a3a059.bin",5242880],["world/island-cc797c819517.bin",5242880],["world/island-70be25fe44a9.bin",5242880],["world/island-1f3ec737a4b7.bin",5242880],["world/island-e8b777484c32.bin",5242880],["world/island-07a09a2cceeb.bin",5242880],["world/island-a52cb3c579ca.bin",5242880],["world/island-8ec35431c46d.bin",5242880],["world/island-3f5e02306f9e.bin",5242880],["world/island-e92865c0ab57.bin",5242880],["world/island-aa3ad97ebbd3.bin",5242880],["world/island-663098b77576.bin",5242880],["world/island-cce428263b74.bin",5242880],["world/island-b584ec76e22c.bin",5242880],["world/island-a9b20aa9aef2.bin",5242880],["world/island-14c638bf22ee.bin",1207227]]};
+</script><script src="world/start.js"></script></body></html>

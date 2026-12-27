@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>四十米小港　/　潮汐圣山</title><style>*{box-sizing:border-box}
+:root{font:14px/1.55 "Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif;color:#183751;background:#f6f4ee;--sea:#24577f;--teal:#326a74;--hair:#d1d9d7;--chip:#e7eae5;--paper:#f8f7f1}
+body,h1,h2,h3,p{margin:0}a{color:var(--sea);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+button,a,input{font:inherit;-webkit-tap-highlight-color:transparent}button{color:#284c61;border:0;background:var(--chip);border-radius:5px;cursor:pointer;padding:7px 11px;white-space:nowrap;transition:background-color .2s ease}button:hover{background:#d7e2e3}button[aria-pressed=true]{background:var(--sea);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e19952;outline-offset:2px}[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(345px,27vw,415px);height:100vh;height:100dvh}
+#stage{min-width:0;min-height:0;position:relative;background:#9cc8d4;overflow:hidden;isolation:isolate}
+#world{width:100%;height:100%;display:block;outline:0;touch-action:none;cursor:grab}
+#world:active{cursor:grabbing}#stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#122e4950,transparent 18%,transparent 72%,#0a2639a8);z-index:1}
+#banner,#tbar,#caption,#notice{position:absolute;display:flex;align-items:center;color:#fff;z-index:2;gap:10px}
+#banner,#caption{left:clamp(18px,2.4vw,44px);text-shadow:0 1px 7px #10233794;pointer-events:none;user-select:none}#banner{top:24px}#banner strong{display:block;font:600 22px/1.2 SimSun,"Songti SC",serif;letter-spacing:.13em}
+small{font-size:10px;font-weight:600;letter-spacing:.15em}#banner small{font:500 10px/1.4 Arial,sans-serif;letter-spacing:.16em}.seal{width:44px;height:44px;filter:drop-shadow(0 2px 5px #26405469)}
+#tbar{top:26px;right:25px;gap:7px}#tbar button{background:#1734499e;color:#fff;border:1px solid #ffffff4a;font-size:13px;padding:6px 11px;backdrop-filter:blur(8px)}#tbar button:hover{background:#234e69d9}
+#caption{bottom:clamp(20px,3.4vh,42px);right:35px;justify-content:space-between;align-items:flex-end}#caption h1{font:600 clamp(25px,2.65vw,46px)/1.26 "Songti SC",SimSun,serif;letter-spacing:.075em;margin:5px 0 6px}
+#legend{font-size:13px}.nautical{width:42px;text-align:center;font-size:12px}.nautical svg{display:block;width:32px;margin:6px auto}
+#wait{position:absolute;inset:0;z-index:4;display:grid;place-content:center;text-align:center;background:#173953;color:white;padding:30px}#wait div{font:28px/2 SimSun,serif;letter-spacing:.12em}#wait span{color:#c5dbe4}
+#notice{top:88px;left:50%;transform:translateX(-50%);background:#18384cd9;border-radius:5px;padding:9px 16px;font-size:13px}
+aside{background:var(--paper);overflow:auto;scrollbar-width:thin}.inset{padding:27px clamp(19px,2vw,34px)}
+.line,.tog,footer,#walkTransport{display:flex;align-items:center;gap:7px}.line,footer{justify-content:space-between}.cap{color:#577585;letter-spacing:.08em;font-weight:600;font-size:12px}.cap a{font-weight:400;letter-spacing:0}
+h2{font:600 clamp(24px,2.06vw,33px)/1.45 "Songti SC",SimSun,serif;margin:14px 0 7px;letter-spacing:.05em}
+p{font-size:13px;color:#506979;line-height:1.73}h3{font-size:14px;font-weight:600;letter-spacing:.04em}.panel{border-top:1px solid var(--hair);padding:15px 0 0;margin:16px 0 0}
+#scale{background:transparent;border:1px solid #c5d2d5;padding:3px 9px;color:#697e86;font-size:12px}
+#scale:before{content:"○";padding-right:6px}#scale[aria-pressed=true]{color:#21577d;border-color:#84a3b9;background:#e7eff1}#scale[aria-pressed=true]:before{content:"●"}
+nav,#parts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:9px}
+#cams button,#parts a{text-align:left;padding:6px 9px;font-size:13px;background:transparent;border:1px solid #d2dcd9;border-radius:4px}
+#cams button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}
+#cams button:hover:not([aria-pressed=true]),#parts a:hover{background:#e6eeeb}
+#cams button:before{content:attr(data-i);font:11px/1.3 Arial;margin-right:9px;opacity:.69}
+.tog button,#walkTransport button{font-size:13px;padding:5px 12px}.tide{margin:12px 0 7px}output{font:13px/1.4 Consolas,monospace;color:var(--teal)}.water button,.walks button{flex:1}.walks{margin:10px 0;gap:6px}.walks button{padding-inline:8px}
+#walkTransport{gap:6px}#walkTransport button{min-width:36px;padding-inline:6px}#path{width:0;flex:1;accent-color:#326485;min-height:22px}.guide{font-size:12px;line-height:1.67;margin-top:7px}
+#parts a{border:0;padding:3px 0;font-size:13px}#parts a:after{content:" ↗";font-size:11px;opacity:.78}footer{margin-top:15px;padding-top:12px;border-top:1px solid var(--hair);font-size:12px}
+@media(max-width:900px){main{display:block;height:auto}#stage{position:sticky;top:0;z-index:1;height:53svh;min-height:270px;max-height:710px}aside{overflow:visible}.inset{padding:14px 20px 32px}.panel{padding-top:11px;margin-top:13px}h2{margin:8px 0 3px}#banner{top:16px;left:16px}#banner strong{font-size:18px}#banner small{font-size:8px}.seal{height:31px;width:31px}#tbar{right:14px;top:16px;gap:4px}#tbar button{padding:5px 9px;font-size:12px}#caption{bottom:13px;left:18px;right:17px}#legend{font-size:11px}#caption h1{margin:1px 0 3px}.nautical{display:none}#cams{grid-template-columns:repeat(auto-fit,minmax(133px,1fr))}}
+@media(max-width:500px){#banner small{display:none}#banner{top:19px}.seal{width:24px;height:24px}#banner strong{font-size:16px}#tbar button{padding:5px 8px}#legend{font-size:11px}.inset{padding-inline:16px}#weather button{padding:5px 9px}}
+@media(max-width:365px){#banner .seal{display:none}.walks button,.water button{font-size:12px;padding-inline:4px}}
+</style><link rel="icon" type="image/svg+xml" href="rose.svg"><style>@media (max-width:900px) and (min-height:561px){
+        
+        .inset:has(#walks [aria-pressed=true]){display:flex;flex-direction:column}
+        .inset:has(#walks [aria-pressed=true])>.panel:has(#walkTransport){display:contents}
+        .inset:has(#walks [aria-pressed=true]) #walkTransport{--stage-h:clamp(270px,53svh,710px)}
+        
+        .inset:has(#walks [aria-pressed=true]) #walkTransport{order:-1;position:sticky;top:var(--stage-h);z-index:3;align-self:stretch;gap:9px;
+        background:#f8f6ee;padding:6px 0;border-bottom:1px solid #c5d5cd;margin:-14px 0 12px}
+        .inset:has(#walks [aria-pressed=true]) #walkTransport button{min-width:40px;min-height:39px;border-radius:5px;font-size:14px}
+        .inset:has(#walks [aria-pressed=true]) #walkTransport input{min-height:38px;max-width:100%;touch-action:pan-y;accent-color:#a76734}
+        .inset:has(#walks [aria-pressed=true]) #walkTransport button:first-child{background:#164a4d;color:white}
+    }</style><style>.voyageLinks{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin-top:14px;font-size:14px}.voyageLinks a,.voyageLinks button{color:#f4dbad;background:transparent;padding:7px 3px;text-decoration:none;font:inherit;border:0;border-bottom:1px solid #f4dbad60;border-radius:0;cursor:pointer}.voyageLinks a:hover,.voyageLinks button:hover{color:white}.voyageBar{margin:8px auto;width:min(230px,70vw);height:4px;background:#436472;accent-color:#ffd7a3;border:0;border-radius:4px;overflow:hidden}.voyageBar::-webkit-progress-bar{background:#436472}.voyageBar::-webkit-progress-value{background:#ffd7a3}#load span,#wait span{font-variant-numeric:tabular-nums}</style></head>
+<body>
+<main>
+ <section id="stage" aria-label="四十米小港三维场景">
+  <canvas id="world" tabindex="0" aria-label="拖动环视，滚轮缩放，Shift 加拖动平移。步行时拖动看向四周。"></canvas>
+  <div id="banner"><div class="seal" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="24" cy="24" r="21"/><path d="M5 27h8a11 11 0 0 1 22 0h8M7 20c5-1 10-10 17-10s12 9 17 10M11 32q4 3 8 0t8 0 9 0M14 37q3 2 6 0t6 0 6 0"/></svg></div><div><strong>四十米小港</strong><small>MONT-MARÉE 　 / 　 PORT STUDY</small></div></div>
+  <div id="tbar"><button id="pause" title="暂停时间与步行">暂停</button><button id="snap">留影</button><button id="home">复位</button></div>
+  <div id="caption"><div><small id="kicker"></small><h1 id="viewname"></h1><div id="legend"></div></div><div class="nautical" aria-hidden="true"><b>北</b><svg viewBox="0 0 34 34"><path fill="currentColor" d="M17 0 29 31 17 25 5 31Z"/><path fill="#c69c63" d="M17 0v25l-12 6Z"/></svg></div></div>
+  <div id="notice" role="status" hidden></div>
+  <div id="wait"><div>潮汐圣山</div><span>正在展开桥、街道与室内…</span></div>
+ </section>
+ <aside>
+  <div class="inset">
+  <div class="line cap"><span>港湾漫步</span><a href="island.html#1">进入全岛 ↗</a></div>
+  <h2>从灯桥到窗前</h2>
+  <p id="intro">走上石桥，左边是面包房，右侧石阶通往临海书房。抬头是高架上的黄色电车。</p>
+  <section class="panel"><div class="line"><h3>观察位置</h3><button id="scale" aria-pressed="true" title="显示或隐藏桥上的人物">1.60 m 标尺</button></div><nav id="cams" aria-label="观察位置"></nav></section>
+  <section class="panel"><div class="line"><h3>光线与天气</h3><div class="tog" id="weather"></div></div>
+    <div class="line tide"><h3>潮位</h3><output id="height"></output></div><div class="tog water" id="water"></div>
+  </section>
+  <section class="panel">
+   <div class="line"><h3>人眼漫步</h3><output id="distance"></output></div>
+   <div class="tog walks" id="walks"></div>
+   <div id="walkTransport"><button id="play" aria-label="播放或暂停步行">▶</button><input id="path" aria-label="步行路程" type="range" value="0" step=".01" min="0" max="10"><button id="pace">1×</button></div>
+   <p class="guide" id="tip">选路线后自动前行。拖动进度条可随时停留，拖动画面环视。</p>
+  </section>
+  
+  <footer><a href="index.html#port">返回港口</a><a href="island.html#WALK-1">北岸漫步 ↗</a></footer>
+  </div>
+ </aside>
+</main>
+<script>
+const MAREE_FILES={"kind":"quay","script":"world/quay.js","audio":{},"meta":2282,"files":[["world/quay-a19da7bf424e.bin",5151751]]};
+</script><script src="world/start.js"></script></body></html>
